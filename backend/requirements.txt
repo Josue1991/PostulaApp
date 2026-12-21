@@ -1,0 +1,14 @@
+fastapi>=0.115,<1.0
+uvicorn[standard]>=0.34,<1.0
+
+# Dependencias de desarrollo
+httpx>=0.28,<1.0
+pytest>=8.3,<9.0
+PyMuPDF>=1.24,<2.0
+python-docx>=1.1,<2.0
+python-multipart>=0.0.20,<1.0
+pytesseract>=0.3.13,<1.0
+Pillow>=11.0,<13.0
+reportlab>=4.2,<5.0
+google-api-python-client>=2.160,<3.0
+google-auth-oauthlib>=1.2,<2.0

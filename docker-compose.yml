@@ -1,0 +1,17 @@
+services:
+  backend:
+    build:
+      context: ./backend
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./backend/data:/app/data
+      - ./backend/secrets:/app/secrets
+
+  frontend:
+    build:
+      context: ./adaptacion_cv
+    ports:
+      - "8080:80"
+    depends_on:
+      - backend

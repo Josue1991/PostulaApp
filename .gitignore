@@ -1,0 +1,26 @@
+# Flutter/Dart generated files
+adaptacion_cv/.dart_tool/
+adaptacion_cv/build/
+adaptacion_cv/.flutter-plugins
+adaptacion_cv/.flutter-plugins-dependencies
+adaptacion_cv/.packages
+
+# Android/Gradle generated files
+adaptacion_cv/android/.gradle/
+adaptacion_cv/android/local.properties
+adaptacion_cv/android/**/build/
+
+# Python virtual environments and caches
+backend/.venv/
+backend/**/__pycache__/
+backend/.pytest_cache/
+backend/data/
+backend/secrets/
+*.py[cod]
+
+# IDE and local files
+.idea/
+*.iml
+.vscode/
+*.log
+*.tmp
