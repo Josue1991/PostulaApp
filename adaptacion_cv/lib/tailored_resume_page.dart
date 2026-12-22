@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
+import 'core/config/app_config.dart';
 
 class TailoredResumePage extends StatefulWidget {
   const TailoredResumePage({required this.job, this.initialDraft, super.key});
@@ -28,13 +29,7 @@ class _TailoredResumePageState extends State<TailoredResumePage> {
   String _status = 'Generando propuesta...';
   bool _loading = true;
 
-  String get _apiBaseUrl {
-    if (kIsWeb) return 'http://localhost:8000';
-    if (defaultTargetPlatform == TargetPlatform.android) {
-      return 'http://10.0.2.2:8000';
-    }
-    return 'http://localhost:8000';
-  }
+  String get _apiBaseUrl => AppConfig.apiBaseUrl;
 
   @override
   void initState() {

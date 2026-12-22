@@ -7,6 +7,11 @@ import 'package:http/http.dart' as http;
 import 'job_offers_page.dart';
 import 'document_upload_page.dart';
 import 'applications_page.dart';
+import 'application/use_cases/load_profile.dart';
+import 'application/use_cases/save_profile.dart';
+import 'domain/entities/profile.dart';
+import 'infrastructure/http/http_profile_repository.dart';
+import 'core/config/app_config.dart';
 
 void main() => runApp(const AiCvTailorApp());
 
@@ -101,6 +106,9 @@ class _SkillForm {
 }
 
 class _HomePageState extends State<HomePage> {
+  final _profileRepository = HttpProfileRepository();
+  late final _loadProfileUseCase = LoadProfile(_profileRepository);
+  late final _saveProfileUseCase = SaveProfile(_profileRepository);
   final _formKey = GlobalKey<FormState>();
   final _name = TextEditingController();
   final _email = TextEditingController();
@@ -116,13 +124,7 @@ class _HomePageState extends State<HomePage> {
   bool _loading = false;
   bool _summaryGenerating = false;
 
-  String get _apiBaseUrl {
-    if (kIsWeb) return 'http://localhost:8000';
-    if (defaultTargetPlatform == TargetPlatform.android) {
-      return 'http://10.0.2.2:8000';
-    }
-    return 'http://localhost:8000';
-  }
+  String get _apiBaseUrl => AppConfig.apiBaseUrl;
 
   @override
   void initState() {
@@ -160,11 +162,8 @@ class _HomePageState extends State<HomePage> {
   Future<void> _loadProfile() async {
     setState(() => _loading = true);
     try {
-      final response = await http.get(Uri.parse('$_apiBaseUrl/api/v1/profile'));
-      if (response.statusCode != 200) {
-        throw Exception('HTTP ${response.statusCode}');
-      }
-      final data = jsonDecode(response.body) as Map<String, dynamic>?;
+      final profile = await _loadProfileUseCase();
+      final data = profile?.data;
       if (data != null) {
         _name.text = data['full_name'] ?? '';
         _email.text = data['email'] ?? '';
@@ -364,17 +363,9 @@ class _HomePageState extends State<HomePage> {
           .toList(),
     };
     try {
-      final response = await http.put(
-        Uri.parse('$_apiBaseUrl/api/v1/profile'),
-        headers: {'Content-Type': 'application/json'},
-        body: jsonEncode(profile),
-      );
+      await _saveProfileUseCase(Profile(profile));
       if (!mounted) return;
-      setState(
-        () => _status = response.statusCode == 200
-            ? 'Perfil guardado correctamente'
-            : 'Error al guardar (${response.statusCode})',
-      );
+      setState(() => _status = 'Perfil guardado correctamente');
     } catch (_) {
       if (mounted) setState(() => _status = 'No se pudo conectar con la API');
     } finally {
@@ -741,13 +732,7 @@ class _JobOfferPageState extends State<JobOfferPage> {
   bool _loading = false;
   String _status = '';
 
-  String get _apiBaseUrl {
-    if (kIsWeb) return 'http://localhost:8000';
-    if (defaultTargetPlatform == TargetPlatform.android) {
-      return 'http://10.0.2.2:8000';
-    }
-    return 'http://localhost:8000';
-  }
+  String get _apiBaseUrl => AppConfig.apiBaseUrl;
 
   Future<void> _saveJob() async {
     if (!_formKey.currentState!.validate()) return;

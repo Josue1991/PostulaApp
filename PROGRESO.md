@@ -1,7 +1,7 @@
 # Progreso de AI CV Tailor
 
-**Última actualización:** 16 de diciembre de 2026
-**Avance estimado del MVP:** **95%**
+**Última actualización:** 21 de diciembre de 2026
+**Avance estimado del MVP:** **97%**
 
 > El porcentaje representa el avance de las funcionalidades del MVP descritas
 > en [AI_CV_Tailor_Plan.md](./AI_CV_Tailor_Plan.md), no el número de archivos
@@ -18,6 +18,10 @@
 - [x] Configurar un entorno Python aislado.
 - [x] Añadir configuración CORS para Flutter Web.
 - [x] Persistir perfiles y ofertas en SQLite.
+- [x] Centralizar la URL de API para Web, emulador Android y dispositivo físico mediante `--dart-define`.
+- [x] Crear la primera vertical hexagonal del perfil: dominio, puerto, casos de uso y adaptador HTTP.
+- [x] Habilitar permiso de Internet y comunicación HTTP local para Android en desarrollo.
+- [x] Documentar la arquitectura y ejecución Android en `ARCHITECTURE.md`.
 
 ### Comunicación Flutter ↔ FastAPI
 
@@ -146,7 +150,7 @@
 
 ## Criterio del porcentaje
 
-El 95% refleja que ya existe una base funcional para:
+El 97% refleja que ya existe una base funcional para:
 
 1. Registrar un perfil profesional.
 2. Registrar ofertas laborales en texto.

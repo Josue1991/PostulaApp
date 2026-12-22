@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 
 import 'tailored_resume_page.dart';
+import 'core/config/app_config.dart';
 
 class JobOffersPage extends StatefulWidget {
   const JobOffersPage({super.key});
@@ -18,13 +19,7 @@ class _JobOffersPageState extends State<JobOffersPage> {
   bool _loading = true;
   String? _error;
 
-  String get _apiBaseUrl {
-    if (kIsWeb) return 'http://localhost:8000';
-    if (defaultTargetPlatform == TargetPlatform.android) {
-      return 'http://10.0.2.2:8000';
-    }
-    return 'http://localhost:8000';
-  }
+  String get _apiBaseUrl => AppConfig.apiBaseUrl;
 
   @override
   void initState() {

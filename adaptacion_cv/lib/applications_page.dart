@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
+import 'core/config/app_config.dart';
 import 'package:excel/excel.dart';
 
 import 'csv_download.dart';
@@ -42,13 +43,7 @@ class _ApplicationsPageState extends State<ApplicationsPage> {
   String _status = 'Cargando postulaciones...';
   bool _loading = true;
 
-  String get _apiBaseUrl {
-    if (kIsWeb) return 'http://localhost:8000';
-    if (defaultTargetPlatform == TargetPlatform.android) {
-      return 'http://10.0.2.2:8000';
-    }
-    return 'http://localhost:8000';
-  }
+  String get _apiBaseUrl => AppConfig.apiBaseUrl;
 
   @override
   void initState() {

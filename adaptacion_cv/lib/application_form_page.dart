@@ -4,6 +4,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import 'package:file_picker/file_picker.dart';
+import 'core/config/app_config.dart';
 
 class ApplicationFormPage extends StatefulWidget {
   const ApplicationFormPage({super.key});
@@ -24,13 +25,7 @@ class _ApplicationFormPageState extends State<ApplicationFormPage> {
   bool _loading = false;
   String _message = '';
 
-  String get _apiBaseUrl {
-    if (kIsWeb) return 'http://localhost:8000';
-    if (defaultTargetPlatform == TargetPlatform.android) {
-      return 'http://10.0.2.2:8000';
-    }
-    return 'http://localhost:8000';
-  }
+  String get _apiBaseUrl => AppConfig.apiBaseUrl;
 
   Future<void> _save() async {
     if (!_formKey.currentState!.validate()) return;
